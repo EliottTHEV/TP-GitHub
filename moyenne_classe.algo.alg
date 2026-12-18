@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Algo>
-    <description texte="" courant="AFFICHER note_max"/>
+    <description texte="" courant="AFFICHER &quot;Bilan : la classe est en dessous de la moyenne.&quot;"/>
     <extension extnom="inactif"/>
     <fonction fctcode="" fctetat="inactif"/>
     <F2 F2para="" F2defaut="" F2lignes="" F2etat="inactif"/>
@@ -58,6 +58,16 @@
         <item algoitem="AFFICHER note_min" code="3#note_min#0#pasliste"/>
         <item algoitem="AFFICHER &quot;Note maximale :&quot;" code="4#Note maximale :#0"/>
         <item algoitem="AFFICHER note_max" code="3#note_max#0#pasliste"/>
+        <item algoitem="SI (moyenne >=10) ALORS" code="6#moyenne >=10">
+            <item algoitem="DEBUT_SI" code="7#debutsi"/>
+            <item algoitem="AFFICHER &quot;Bilan : la classe est au-dessus de la moyenne.&quot;" code="4#Bilan : la classe est au-dessus de la moyenne.#0"/>
+            <item algoitem="FIN_SI" code="8#finsi"/>
+            <item algoitem="SINON" code="9#sinon">
+                <item algoitem="DEBUT_SINON" code="10#debutsinon"/>
+                <item algoitem="AFFICHER &quot;Bilan : la classe est en dessous de la moyenne.&quot;" code="4#Bilan : la classe est en dessous de la moyenne.#0"/>
+                <item algoitem="FIN_SINON" code="11#finsinon"/>
+            </item>
+        </item>
     </item>
     <item algoitem="FIN_ALGORITHME" code="102#finalgo"/>
 </Algo>
