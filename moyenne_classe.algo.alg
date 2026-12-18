@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Algo>
+    <description texte="" courant="LIRE note"/>
+    <extension extnom="inactif"/>
+    <fonction fctcode="" fctetat="inactif"/>
+    <F2 F2para="" F2defaut="" F2lignes="" F2etat="inactif"/>
+    <repere repetat="inactif" repcode="-10#10#-10#10#2#2"/>
+    <param epaisseurLigne="2" totalBoucles="5000000" epaisseurPoint="2" maxBoucle="500000" nbDecimales="8" arrondiAuto="vrai" totalAffichages="1000"/>
+    <item algoitem="FONCTIONS_UTILISEES" code="200#declarationfonctions"/>
+    <item algoitem="VARIABLES" code="100#declarationsvariables">
+        <item algoitem="N EST_DU_TYPE NOMBRE" code="1#NOMBRE#N"/>
+        <item algoitem="i EST_DU_TYPE NOMBRE" code="1#NOMBRE#i"/>
+        <item algoitem="note EST_DU_TYPE NOMBRE" code="1#NOMBRE#note"/>
+        <item algoitem="somme EST_DU_TYPE NOMBRE" code="1#NOMBRE#somme"/>
+        <item algoitem="moyenne EST_DU_TYPE NOMBRE" code="1#NOMBRE#moyenne"/>
+    </item>
+    <item algoitem="DEBUT_ALGORITHME" code="101#debutalgo">
+        <item algoitem="AFFICHER &quot;Nombre d'eleves dans la classe :&quot;" code="4#Nombre d'eleves dans la classe :#1"/>
+        <item algoitem="LIRE N" code="2#N#pasliste"/>
+        <item algoitem="TANT_QUE (N&lt;=0) FAIRE" code="15#N&lt;=0">
+            <item algoitem="DEBUT_TANT_QUE" code="16#debuttantque"/>
+            <item algoitem="AFFICHER &quot;Erreur : entrer un nombre d'eleves superieur a 0&quot;" code="4#Erreur : entrer un nombre d'eleves superieur a 0#1"/>
+            <item algoitem="LIRE N" code="2#N#pasliste"/>
+            <item algoitem="FIN_TANT_QUE" code="17#fintantque"/>
+        </item>
+        <item algoitem="somme PREND_LA_VALEUR 0" code="5#somme#0#pasliste"/>
+        <item algoitem="POUR i ALLANT_DE 1 A N" code="12#i#1#N">
+            <item algoitem="DEBUT_POUR" code="13#debutpour"/>
+            <item algoitem="AFFICHER &quot;Saisir une note :&quot;" code="4#Saisir une note :#1"/>
+            <item algoitem="LIRE note" code="2#note#pasliste"/>
+            <item algoitem="TANT_QUE (note &lt; 0 OU note > 20) FAIRE" code="15#note &lt; 0 OU note > 20">
+                <item algoitem="DEBUT_TANT_QUE" code="16#debuttantque"/>
+                <item algoitem="AFFICHER &quot;Erreur : la note doit etre comprise entre 0 et 20&quot;" code="4#Erreur : la note doit etre comprise entre 0 et 20#1"/>
+                <item algoitem="LIRE note" code="2#note#pasliste"/>
+                <item algoitem="FIN_TANT_QUE" code="17#fintantque"/>
+            </item>
+            <item algoitem="somme PREND_LA_VALEUR somme + note" code="5#somme#somme + note#pasliste"/>
+            <item algoitem="FIN_POUR" code="14#finpour"/>
+        </item>
+        <item algoitem="moyenne PREND_LA_VALEUR somme/N" code="5#moyenne#somme/N#pasliste"/>
+        <item algoitem="AFFICHER &quot;La moyenne de la classe est :&quot;" code="4#La moyenne de la classe est :#0"/>
+        <item algoitem="AFFICHER moyenne" code="3#moyenne#0#pasliste"/>
+    </item>
+    <item algoitem="FIN_ALGORITHME" code="102#finalgo"/>
+</Algo>
